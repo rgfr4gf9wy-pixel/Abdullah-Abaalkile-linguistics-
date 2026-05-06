@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah's Linguistics Hub</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; color: #333; }
+        header { background: var(--primary); color: white; padding: 2rem; text-align: center; }
+        nav { display: flex; justify-content: center; background: #34495e; padding: 10px; sticky: top; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; cursor: pointer; }
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+        .section { display: none; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--secondary); color: white; }
+        .quiz-container { background: var(--light); padding: 20px; border-radius: 10px; }
+        .btn { background: var(--secondary); color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        #scoreDisplay { font-size: 1.2rem; font-weight: bold; color: var(--accent); margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Abdullah's Linguistics Hub</h1>
+    <p>Exploring the intersection of Language and Technology</p>
+</header>
+
+<nav>
+    <a onclick="showSection('about')">ℹ️ About</a>
+    <a onclick="showSection('syllabus')">📚 Syllabus</a>
+    <a onclick="showSection('lesson')">📖 Today's Lesson</a>
+    <a onclick="showSection('quiz')">📝 Quiz</a>
+</nav>
+
+<div class="container">
+    <!-- Icon 1: About -->
+    <section id="about" class="section active">
+        <h2>About This Website</h2>
+        <p>This platform is dedicated to the study of Computer Applications in Linguistics and Corpus Linguistics, providing students with a comprehensive digital environment to explore how technology intersects with human language[cite: 1, 2]. From understanding the core principles of principled text collections to mastering modern Natural Language Processing (NLP) pipelines like tokenization and parsing, this site serves as a central resource for academic excellence in the field.</p>
+    </section>
+
+    <!-- Icon 2: Syllabus -->
+    <section id="syllabus" class="section">
+        <h2>Course Syllabus</h2>
+        <table>
+            <tr><th>Week</th><th>Topic</th><th>Reference Files</th></tr>
+            <tr><td>Week 1-2</td><td>Introduction & LT Basics</td><td>CAL-Week 2-4.pdf</td></tr>
+            <tr><td>Week 3</td><td>Text Processing</td><td>text processing week 3.pdf</td></tr>
+            <tr><td>Week 5</td><td>Corpus Linguistics</td><td>Corpus Linguistics.pptx</td></tr>
+        </table>
+    </section>
+
+    <!-- Icon 3: Today's Lesson -->
+    <section id="lesson" class="section">
+        <h2>Today's Lesson: Corpus Linguistics (Week 5)</h2>
+        <p>A <strong>corpus</strong> is a principled collection of electronic texts stored in a computer[cite: 1]. It is essential for both qualitative and quantitative analysis, such as comparing word frequencies across different genres[cite: 1].</p>
+        <ul>
+            <li><strong>Representativeness:</strong> The corpus must reflect the language it aims to represent[cite: 1].</li>
+            <li><strong>Concordancing:</strong> Finding every occurrence of a word to see its context[cite: 1].</li>
+        </ul>
+    </section>
+
+    <!-- Icon 4: Quiz -->
+    <section id="quiz" class="section">
+        <h2>Weekly Quiz</h2>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <p><strong>1. Fill in the space:</strong> A ________ is a principled collection of texts[cite: 1].</p>
+                <input type="text" id="q1">
+
+                <p><strong>2. Multi-choice:</strong> Which process reduces words to their base form (e.g., "sang" to "sing")?[cite: 2]</p>
+                <input type="radio" name="q2" value="wrong"> Stemming<br>
+                <input type="radio" name="q2" value="correct"> Lemmatization<br>
+
+                <p><strong>3. True/False:</strong> Computer Applications in Linguistics (CAL) includes Machine Translation[cite: 2].</p>
+                <select id="q3">
+                    <option value="">--Select--</option>
+                    <option value="true">True</option>
+                    <option value="false">False</option>
+                </select>
+                <br><br>
+                <button type="button" class="btn" onclick="checkQuiz()">Submit Answers</button>
+            </form>
+            <div id="scoreDisplay"></div>
+        </div>
+    </section>
+</div>
+
+<script>
+    function showSection(id) {
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function checkQuiz() {
+        let score = 0;
+        if(document.getElementById('q1').value.toLowerCase().includes('corpus')) score++;
+        if(document.querySelector('input[name="q2"]:checked')?.value === 'correct') score++;
+        if(document.getElementById('q3').value === 'true') score++;
+        
+        document.getElementById('scoreDisplay').innerHTML = "Your Score: " + score + " / 3";
+    }
+</script>
+
+</body>
+</html>
